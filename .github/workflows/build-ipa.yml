@@ -64,8 +64,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v1.0.0"
+          TAG="v1.0.1"
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" FullDeskBrowser.ipa \
-            --title "FullDesk Browser v1.0.0 (iOS IPA)" \
-            --notes "Unsignierte iOS-IPA (1920×1080 Full-HD Desktop-Viewport, Windows/macOS/Linux-Profile, mehrere Tabs, virtuelle Maus/Trackpad). Installierbar per Sideloadly, AltStore, SideStore oder TrollStore."
+            --title "FullDesk Browser v1.0.1 (iOS IPA)" \
+            --notes "Neues benutzerdefiniertes App-Icon + 1920×1080 Full-HD Desktop-Viewport, Windows/macOS/Linux-Profile, mehrere Tabs, virtuelle Maus/Trackpad. Installierbar per Sideloadly, AltStore, SideStore oder TrollStore."

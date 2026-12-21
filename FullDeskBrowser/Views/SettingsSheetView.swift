@@ -55,7 +55,7 @@ struct SettingsSheetView: View {
                 }
 
                 Section("Info") {
-                    LabeledContent("Version", value: "1.0.0")
+                    LabeledContent("Version", value: "1.0.1")
                     LabeledContent("Engine", value: "WKWebView (iOS WebKit)")
                     LabeledContent("Standard-Viewport", value: "1920 × 1080 (Full HD)")
                 }
