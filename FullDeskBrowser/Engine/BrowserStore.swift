@@ -39,13 +39,14 @@ final class BrowserStore: ObservableObject {
         let desktop = defaults.object(forKey: Keys.defaultDesktop) as? Bool ?? true
         let resolution = DesktopResolution(rawValue: defaults.string(forKey: Keys.defaultResolution) ?? "") ?? .fullHD1920
         let platform = DesktopPlatform(rawValue: defaults.string(forKey: Keys.defaultPlatform) ?? "") ?? .windows
-        self.defaultConfig = TabConfig(desktopMode: desktop, resolution: resolution, platform: platform)
+        let initialConfig = TabConfig(desktopMode: desktop, resolution: resolution, platform: platform)
+        self.defaultConfig = initialConfig
         self.searchEngine = SearchEngine(rawValue: defaults.string(forKey: Keys.searchEngine) ?? "") ?? .google
         let savedSens = defaults.double(forKey: Keys.sensitivity)
         self.trackpadSensitivity = savedSens == 0 ? 1.6 : max(0.8, min(3.0, savedSens))
         self.rewriteMobileUrls = defaults.object(forKey: Keys.rewriteMobile) as? Bool ?? true
 
-        let initialTab = BrowserTab(config: self.defaultConfig)
+        let initialTab = BrowserTab(config: initialConfig)
         self.tabs = [initialTab]
         self.activeTabId = initialTab.id
         _ = webView(for: initialTab)
