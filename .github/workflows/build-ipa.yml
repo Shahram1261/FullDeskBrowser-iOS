@@ -6,9 +6,12 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-ipa:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout repository
@@ -20,7 +23,7 @@ jobs:
       - name: Install XcodeGen
         run: |
           if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
           fi
           xcodegen --version
 
@@ -56,3 +59,13 @@ jobs:
           name: FullDeskBrowser-IPA
           path: FullDeskBrowser.ipa
           retention-days: 30
+
+      - name: Publish GitHub Release with direct IPA download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" FullDeskBrowser.ipa \
+            --title "FullDesk Browser v1.0.0 (iOS IPA)" \
+            --notes "Unsignierte iOS-IPA (1920×1080 Full-HD Desktop-Viewport, Windows/macOS/Linux-Profile, mehrere Tabs, virtuelle Maus/Trackpad). Installierbar per Sideloadly, AltStore, SideStore oder TrollStore."
