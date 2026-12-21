@@ -342,7 +342,7 @@ enum DesktopSpoofManager {
     }
   };
 })();
-        """
+"""
     }
 
     /// Standalone virtual mouse script also injected in mobile mode so the trackpad works in both modes.
